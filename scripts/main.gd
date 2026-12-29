@@ -10,7 +10,7 @@ var steer_value := 0.0
 var throttle_value := 0.0
 var brake_value := 0.0
 
-const ENGINE_POWER := 4200.0
+const ENGINE_POWER := 1800.0
 const BRAKE_POWER := 45.0
 const MAX_STEER := 0.42
 
@@ -125,6 +125,8 @@ func _build_car() -> void:
     car.name = "PlayerCar"
     car.mass = 1250.0
     car.position = Vector3(0, 1.1, 5)
+    car.rotation.y = PI
+    car.center_of_mass = Vector3(0, -0.45, 0)
     car.engine_force = 0.0
     car.brake = 0.0
     car.steering = 0.0
@@ -172,9 +174,9 @@ func _add_wheel(pos: Vector3, steering_wheel: bool, traction_wheel: bool) -> voi
     wheel.wheel_radius = 0.38
     wheel.wheel_rest_length = 0.18
     wheel.suspension_travel = 0.2
-    wheel.suspension_stiffness = 28.0
-    wheel.damping_compression = 0.35
-    wheel.damping_relaxation = 0.45
+    wheel.suspension_stiffness = 45.0
+    wheel.damping_compression = 1.2
+    wheel.damping_relaxation = 1.5
     wheel.use_as_steering = steering_wheel
     wheel.use_as_traction = traction_wheel
     car.add_child(wheel)
@@ -260,6 +262,7 @@ func _physics_process(delta: float) -> void:
     var speed_kmh := car.linear_velocity.length() * 3.6
     speed_label.text = str(roundi(speed_kmh)) + " km/j | GAS: " + str(snappedf(throttle, 0.1)) + " | FORCE: " + str(roundi(car.engine_force))
 
-    var target := car.global_position + Vector3(0, 3.4, 7.8)
+    var camera_offset := car.global_transform.basis * Vector3(0, 3.4, 7.8)
+    var target := car.global_position + camera_offset
     camera.global_position = camera.global_position.lerp(target, minf(delta * 4.0, 1.0))
     camera.look_at(car.global_position + Vector3(0, 0.7, 0), Vector3.UP)
