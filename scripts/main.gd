@@ -10,8 +10,8 @@ var steer_value := 0.0
 var throttle_value := 0.0
 var brake_value := 0.0
 
-const ENGINE_POWER := 115.0
-const BRAKE_POWER := 35.0
+const ENGINE_POWER := 4200.0
+const BRAKE_POWER := 45.0
 const MAX_STEER := 0.42
 
 func _ready() -> void:
@@ -161,8 +161,8 @@ func _build_car() -> void:
     cabin.material_override = glass
     car.add_child(cabin)
 
-    _add_wheel(Vector3(-0.98, -0.28, -1.35), true, false)
-    _add_wheel(Vector3(0.98, -0.28, -1.35), true, false)
+    _add_wheel(Vector3(-0.98, -0.28, -1.35), true, true)
+    _add_wheel(Vector3(0.98, -0.28, -1.35), true, true)
     _add_wheel(Vector3(-0.98, -0.28, 1.35), false, true)
     _add_wheel(Vector3(0.98, -0.28, 1.35), false, true)
 
@@ -214,13 +214,13 @@ func _build_mobile_ui() -> void:
 
     _make_hold_button(layer, "◀", Vector2(24, -116), "steer_left")
     _make_hold_button(layer, "▶", Vector2(112, -116), "steer_right")
-    _make_hold_button(layer, "GAS", Vector2(-150, -116), "accelerate")
-    _make_hold_button(layer, "REM", Vector2(-66, -116), "brake")
+    _make_hold_button(layer, "GAS", Vector2(-180, -116), "accelerate")
+    _make_hold_button(layer, "REM", Vector2(-88, -116), "brake")
 
 func _make_hold_button(parent: CanvasLayer, caption: String, offset: Vector2, action: String) -> void:
     var button := Button.new()
     button.text = caption
-    button.custom_minimum_size = Vector2(76, 76)
+    button.custom_minimum_size = Vector2(82, 82)
     button.anchor_left = 1.0 if offset.x < 0 else 0.0
     button.anchor_right = 1.0 if offset.x < 0 else 0.0
     button.anchor_top = 1.0
@@ -241,7 +241,7 @@ func _set_action(action: String, pressed: bool) -> void:
         "steer_right":
             steer_value = 1.0 if pressed else 0.0
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
     if not is_instance_valid(car):
         return
 
