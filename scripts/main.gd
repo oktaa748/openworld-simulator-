@@ -213,7 +213,7 @@ func _build_mobile_ui() -> void:
     panel.add_child(speed_label)
 
     _make_hold_button(layer, "◀", Vector2(24, -116), "steer_left")
-    _make_hold_button(layer, "▶", Vector2(112, -116), "steer_right)
+    _make_hold_button(layer, "▶", Vector2(112, -116), "steer_right")
     _make_hold_button(layer, "GAS", Vector2(-150, -116), "accelerate")
     _make_hold_button(layer, "REM", Vector2(-66, -116), "brake")
 
