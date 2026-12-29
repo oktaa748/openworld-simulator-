@@ -258,7 +258,7 @@ func _physics_process(delta: float) -> void:
     car.steering = lerpf(car.steering, steer_input * MAX_STEER, minf(delta * 5.0, 1.0))
 
     var speed_kmh := car.linear_velocity.length() * 3.6
-    speed_label.text = str(roundi(speed_kmh)) + " km/j"
+    speed_label.text = str(roundi(speed_kmh)) + " km/j | GAS: " + str(snappedf(throttle, 0.1)) + " | FORCE: " + str(roundi(car.engine_force))
 
     var target := car.global_position + Vector3(0, 3.4, 7.8)
     camera.global_position = camera.global_position.lerp(target, minf(delta * 4.0, 1.0))
