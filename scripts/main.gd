@@ -139,34 +139,51 @@ func _build_car() -> void:
     chassis_shape.position = Vector3(0, 0.15, 0)
     car.add_child(chassis_shape)
 
-    var body_mesh := MeshInstance3D.new()
-    var body_box := BoxMesh.new()
-    body_box.size = Vector3(1.9, 0.62, 4.1)
-    body_mesh.mesh = body_box
-    body_mesh.position = Vector3(0, 0.18, 0)
+    # Smooth sports-car silhouette built from ellipsoid meshes.
     var paint := StandardMaterial3D.new()
-    paint.albedo_color = Color(0.72, 0.08, 0.055)
-    paint.metallic = 0.72
-    paint.roughness = 0.24
-    body_mesh.material_override = paint
-    car.add_child(body_mesh)
+    paint.albedo_color = Color(0.72, 0.035, 0.025)
+    paint.metallic = 0.78
+    paint.roughness = 0.2
+    _add_car_ellipsoid(Vector3(0, 0.18, 0), Vector3(1.02, 0.31, 2.08), paint)
+    _add_car_ellipsoid(Vector3(0, 0.28, -1.18), Vector3(0.88, 0.22, 0.92), paint)
+    _add_car_ellipsoid(Vector3(0, 0.30, 1.35), Vector3(0.88, 0.22, 0.58), paint)
 
-    var cabin := MeshInstance3D.new()
-    var cabin_box := BoxMesh.new()
-    cabin_box.size = Vector3(1.55, 0.62, 1.85)
-    cabin.mesh = cabin_box
-    cabin.position = Vector3(0, 0.78, -0.25)
     var glass := StandardMaterial3D.new()
-    glass.albedo_color = Color(0.10, 0.17, 0.22, 0.82)
+    glass.albedo_color = Color(0.035, 0.075, 0.095, 0.92)
     glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    glass.metallic = 0.25
-    cabin.material_override = glass
-    car.add_child(cabin)
+    glass.metallic = 0.35
+    glass.roughness = 0.12
+    _add_car_ellipsoid(Vector3(0, 0.72, -0.12), Vector3(0.72, 0.48, 1.02), glass)
+
+    var lamp := StandardMaterial3D.new()
+    lamp.albedo_color = Color(0.82, 0.94, 1.0)
+    lamp.emission_enabled = true
+    lamp.emission = Color(0.55, 0.78, 1.0)
+    _add_car_ellipsoid(Vector3(-0.68, 0.22, -2.0), Vector3(0.22, 0.07, 0.045), lamp)
+    _add_car_ellipsoid(Vector3(0.68, 0.22, -2.0), Vector3(0.22, 0.07, 0.045), lamp)
+
+    var tail_lamp := StandardMaterial3D.new()
+    tail_lamp.albedo_color = Color(1.0, 0.025, 0.015)
+    tail_lamp.emission_enabled = true
+    tail_lamp.emission = Color(0.8, 0.015, 0.008)
+    _add_car_ellipsoid(Vector3(-0.68, 0.25, 2.0), Vector3(0.22, 0.07, 0.045), tail_lamp)
+    _add_car_ellipsoid(Vector3(0.68, 0.25, 2.0), Vector3(0.22, 0.07, 0.045), tail_lamp)
 
     _add_wheel(Vector3(-0.98, -0.28, -1.35), true, true)
     _add_wheel(Vector3(0.98, -0.28, -1.35), true, true)
     _add_wheel(Vector3(-0.98, -0.28, 1.35), false, true)
     _add_wheel(Vector3(0.98, -0.28, 1.35), false, true)
+
+func _add_car_ellipsoid(pos: Vector3, dimensions: Vector3, material: Material) -> void:
+    var part := MeshInstance3D.new()
+    var sphere := SphereMesh.new()
+    sphere.radius = 1.0
+    sphere.height = 2.0
+    part.mesh = sphere
+    part.position = pos
+    part.scale = dimensions
+    part.material_override = material
+    car.add_child(part)
 
 func _add_wheel(pos: Vector3, steering_wheel: bool, traction_wheel: bool) -> void:
     var wheel := VehicleWheel3D.new()
