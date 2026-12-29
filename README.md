@@ -1,29 +1,30 @@
 # OpenWorld Driving Simulator
 
-Prototype awal game simulator mobil 3D untuk Android, dibuat dengan Godot 4 dan GDScript.
+Game prototype 3D untuk Android menggunakan Godot 4 dan GDScript. Proyek ini sekarang memiliki alur terintegrasi dari login lokal, menu utama, garasi, sampai test drive.
 
-## Status prototype 0.1
+## Fitur yang sudah disiapkan
 
-- Scene 3D utama.
-- Mobil pemain berbasis VehicleBody3D dan empat VehicleWheel3D.
-- Jalan aspal lurus, marka jalan, bahu jalan, pepohonan, dan bangunan placeholder.
-- Kamera third-person mengikuti mobil.
-- Kontrol layar sentuh: kiri, kanan, gas, dan rem.
-- Tampilan kecepatan dalam km/jam.
-- Renderer kompatibilitas untuk target perangkat mobile.
+- Login lokal memakai nama pemain (demo/offline, belum memakai server atau akun online).
+- Main menu.
+- Garasi dengan tiga pilihan kendaraan demo: Vortex S, Arrow GT, dan Terra X.
+- Tampilan preview kendaraan 3D dan tombol ganti mobil.
+- Test drive dengan dunia jalan raya, marka, pepohonan, dan bangunan.
+- Kontrol layar sentuh: setir kiri/kanan, gas, rem.
+- Kamera third-person chase dan kamera cockpit/POV.
+- Speedometer km/jam.
+- Arah depan kendaraan disusun mengikuti sumbu maju Godot VehicleBody3D (lokal -Z), agar gas mendorong kendaraan ke arah moncong.
 
-## Membuka proyek
+## Membuka di Godot Android Editor
 
-1. Pasang Godot 4 yang kompatibel di perangkat pengembangan.
-2. Buka folder repository ini sebagai proyek Godot.
-3. Jalankan scene utama `res://scenes/main.tscn`.
+1. Unduh ZIP repository terbaru dari GitHub.
+2. Ekstrak ZIP ke folder baru.
+3. Buka Godot 4 Android Editor, lalu impor folder proyek yang berisi `project.godot`.
+4. Jalankan proyek / scene utama.
 
-## Kontrol
+## Catatan penting
 
-- Tombol kiri/kanan: kemudi.
-- GAS: akselerasi.
-- REM: pengereman.
-
-## Catatan
-
-Ini adalah fondasi playable awal, belum merupakan simulator realistis final. Model mobil, suara mesin, interior cockpit, transmisi, tuning suspensi/ban, lalu lintas NPC, dan dunia terbuka yang lebih luas akan ditambahkan bertahap. Geometri saat ini dibuat dari primitive 3D agar proyek bisa diuji sebelum aset final tersedia.
+- Login saat ini hanya profil lokal untuk demo. Tidak ada password atau autentikasi online.
+- Kendaraan dan lingkungan masih dibuat dari mesh prosedural/primitive Godot, bukan model kendaraan profesional dari Blender.
+- Tiga mobil adalah variasi visual dan parameter performa demo; belum merupakan kendaraan berlisensi atau simulasi spesifikasi nyata.
+- Kode belum dijalankan melalui Godot di perangkat pengguna, jadi pemeriksaan runtime dan penyesuaian performa Android tetap perlu dilakukan setelah impor.
+- Renderer menggunakan Compatibility agar lebih sesuai untuk perangkat mobile.
